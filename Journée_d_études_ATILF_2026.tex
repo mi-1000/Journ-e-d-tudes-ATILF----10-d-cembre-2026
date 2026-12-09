@@ -147,18 +147,87 @@
     \uncover<3->{\rqbox{How can we automatically assess the pedagogical capabilities of AI tutors in real-world settings?}}
 \end{frame}
 
+
 \begin{frame}{Related Work}
 
     \begin{itemize}
-        \item 
+    \item Shared Task of the \emph{Building Educational Applications (BEA) 2023} workshop \parencite{tack-etal-2023-bea}
+
+      \begin{itemize}
+      \item Benchmarking AI-based generation of teacher responses in educational dialogues
+      \item English as a second Language with a focus on language learning and proficiency assessment
+      \item Absolute \emph{automatic} (BERTscore, DialogRPT) + relative \emph{human} evaluation (ranking)
+      \item Criteria:
+        \begin{itemize}
+        \item speaking like a teacher,
+        \item understanding a student,
+        \item helping a student
+        \end{itemize}
+      \end{itemize}
+    \end{itemize}
+
+    \uncover<2->{\rqbox{Best system generated responses which were close to that of human teachers (F-score 0.71)}}
+    
+\end{frame}
+
+\begin{frame}{Related Work}
+
+    \begin{itemize}
+    \item Shared Task of the \emph{Building Educational Applications (BEA) 2025} workshop \parencite{kochmar_etal_2025_findings}
+
+      \begin{itemize}
+      \item Automatically assessing pedagogical abilities of AI-based tutors
+      \item Focus on student's mistake remediation within educational dialogues from the mathematical domain (\texttt{MathDial} and \texttt{Bridge} corpora)
+      \item 7 LLM-powered tutors (GPT-4, Gemini, Sonnet, Mistral, Llama-3.1-8B and Llama-3.1-405B)
+      \item Dataset containing 2,476 responses 
+      \item evaluation criteria:
+        \begin{itemize}
+        \item mistake identification,
+        \item mistake location,
+        \item guidance delivery,
+        \item feedback actionability
+        \end{itemize}
+      \item Goldstandard annotation on a 3-point scale (Yes/No/To some extent)
+      \end{itemize}
     \end{itemize}
     
+    \uncover<2->{\rqbox{LLM are relatively good at identifying mistakes (macro F-score 0.72) but fall short at providing guidance (macro F-score 0.54)}}
+    
+\end{frame}
 
+\begin{frame}{Our objectives}
+
+  \begin{itemize}
+  \item Benchmark pedagogical abilities of open and close-weights, small and large, state-of-the-art LLM against real world data
+  \item Compare the evaluations of (self-regulated) learners and those of teachers
+  \item Provide the research community with tools to facilitate LLM evaluation in educational contexts
+  \end{itemize}
+
+    \uncover<2->{\rqbox{In fine, being able to tell what a given LLM can be efficiently used for}}
+  
 \end{frame}
 
 \section{Methodology}
 
 \subsection{Data Collection}
+
+\begin{frame}{Data Collection}
+
+  Experimental setup
+  \begin{itemize}
+  \item Students were provided with a ChatGPT-like online interface where to seek for information by interacting with (unnamed) LLMs
+  \item They received a pair of answers
+  \item They were asked to
+    \begin{itemize}
+    \item decide on which answer they prefer (if any)
+    \item evaluate the quality of the prefered answer
+    \item describe the prefered answer by means of pedagogical features
+    \end{itemize}
+
+  \item Teachers were presented original questions and associated LLM-generated answers for them to annotate following the same guidelines as students
+  \end{itemize}
+
+\end{frame}
 
 \begin{frame}{Data Collection}
 
@@ -208,6 +277,16 @@
     % - Designed to ease cognitive load and reduce biases in data
     % - Funnelling through increasingly more precise feedback
     % - Adapted version for teacher annotation
+
+\begin{frame}{Data Collection Platform}
+
+  Platform implemented as a pipeline:
+
+  \begin{center}
+    \includegraphics[width=\textwidth]{pipeline_flowchart_horiz_transparent.png}
+  \end{center}
+
+\end{frame}
 
 \begin{frame}{Data Collection Platform}
     \begin{figure}
