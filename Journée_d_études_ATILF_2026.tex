@@ -1,0 +1,646 @@
+\documentclass[10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{appendixnumberbeamer}
+\usepackage{csquotes}
+\usepackage[outline]{contour}
+\usepackage[backend=biber, style=authoryear, citestyle=authoryear, maxcitenames=1]{biblatex}
+\addbibresource{references.bib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{qrcode}
+\usepackage{hyperref}
+
+\usetheme{metropolis}
+
+\definecolor{CustomBlue}{RGB}{0, 80, 136}
+\definecolor{CustomOrange}{RGB}{200,100,0}
+\setbeamercolor{palette primary}{bg=CustomBlue, fg=white}
+\setbeamercolor{title separator}{fg=CustomBlue}
+\setbeamercolor{progress bar}{fg=CustomBlue}
+\setbeamercolor{item}{fg=CustomBlue}
+
+\setbeamertemplate{itemize item}{\large$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\small$\triangleright$}
+
+\setbeamercovered{transparent=17.5}
+
+\tikzset{
+    ovbox/.style={draw=CustomOrange, line width=1.2pt, rounded corners=2pt},
+    ovlab/.style={draw=CustomOrange, fill=white, text=black, line width=0.8pt,
+                  rounded corners=2pt, font=\scriptsize\bfseries, inner sep=2.5pt, align=center},
+    ovarr/.style={-{Stealth[length=2.2mm]}, CustomOrange, line width=1.2pt}
+}
+
+\renewcommand{\citesetup}{\color{black!60}\footnotesize} % Citations en gris clair et en petit
+
+% Désactiver la génération automatique des pages de section par Metropolis
+\metroset{sectionpage=none}
+
+\newcommand{\bignum}[1]{{\LARGE\bfseries\boldmath\color{CustomBlue}\textbf{#1}}} % Nombres en gros et en bleu
+
+\newcommand{\bignumpar}[1]{{\LARGE\bfseries\boldmath\color{CustomBlue}#1\par}}
+\newcommand{\topcell}[1]{\multicolumn{1}{>{\centering\arraybackslash}p{0.31\textwidth}}{#1}}
+
+% =======================================================
+% Redéfinition des pages de section (Fond bleu + Non numéroté)
+% =======================================================
+\AtBeginSection[]{
+    {
+    % Inversion des couleurs locale pour la page de section
+    \setbeamercolor{background canvas}{bg=CustomBlue}
+    \setbeamercolor{section title}{fg=white}
+    \setbeamercolor{normal text}{fg=white}
+    \setbeamercolor{progress bar in section page}{fg=white, bg=white!30!CustomBlue}
+    
+    \begin{frame}[plain, noframenumbering]
+        \sectionpage
+    \end{frame}
+    }
+}
+
+% Définition explicite des couleurs : fond gris clair (bg) et texte gris foncé (fg)
+\setbeamercolor{rqboxcolor}{bg=black!8, fg=black!90}
+
+% Boîte de question de recherche (fond gris très clair, texte gris foncé)
+\newcommand{\rqbox}[1]{%
+    \hfill
+    \begin{beamercolorbox}[wd=\linewidth, sep=2mm, rounded=true]{rqboxcolor}%
+        \centering\normalsize\textit{#1}%
+    \end{beamercolorbox}%
+    \vspace{-5mm}
+}
+
+% Infos de la presentation
+\title{Towards Semi-Automatic Benchmarking of Large Language Models for Self-Regulated Language Learning \vspace{4mm}}
+\subtitle{Journée d'études -- Projet Littérat'IA, ATILF}
+\author[Émile Alexandre]{\textbf{Émile Alexandre, Yannick Parmentier and Guillaume Nassau} \vspace{2mm}}
+\date{December 10, 2026 \vspace{1.5mm}}
+\institute{\href{https://univ-lorraine.fr}{Université de Lorraine} / \href{https://cnrs.fr}{CNRS} \vspace{1mm} \\ \href{https://mosaik.loria.fr}{MosAIk team}, \href{https://www.loria.fr}{LORIA}, Nancy, France}
+
+% --- Logos sur la page de titre ---
+\titlegraphic{
+    \begin{tikzpicture}[remember picture, overlay]
+        % Positionnement en bas au centre (anchor=south)
+        % yshift contrôle la hauteur par rapport au bord bas
+        \node[anchor=south, yshift=2mm] at (current page.south) {
+            \includegraphics[height=8mm]{ul-logo.jpg} \hfill
+            \includegraphics[height=8mm]{cnrs-logo.png} \hfill
+            \includegraphics[height=8mm]{loria-logo.jpg} \hfill
+            \includegraphics[height=8mm]{atilf-logo.jpg} \hfill
+            \includegraphics[height=8mm]{msh-logo.png} \hfill
+            \includegraphics[height=8mm]{orion-logo.png} \hfill
+            \includegraphics[height=8mm]{initiative-excellence-lorraine-logo.png}
+        };
+    \end{tikzpicture}
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Context}
+
+\begin{frame}{Context}
+    \uncover<1->{
+        \begin{itemize}
+            \item <1-> \href{https://msh-lorraine.fr/aap-3-i-resumes-des-projets}{\textbf{Littérat'IA project}}
+        \end{itemize}
+    }
+
+    % Qui sont les acteurs, les publics visés, quel contexte, qui fait quoi (poser des questions/évaluation), quel est le processus d'enregistrement des données, ils annotent quoi
+
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.5cm,
+        ax/.style={draw=CustomBlue!50, fill=CustomBlue!8, rounded corners=2pt, text width=2.95cm,
+                minimum height=2.1cm, align=center, font=\footnotesize},
+        hl/.style={ax, draw=CustomOrange, fill=CustomOrange!10, very thick}
+    ]
+        \uncover<1->{
+            \node[ax, opacity=0.75] (a1) {\textbf{1. State of play}\\Survey on GenAI usage in FFL centres \parencite{nassau_etat_2026}};
+            \draw[CustomBlue!50, thick] ([yshift=-3mm]a1.south west) -- ([yshift=-3mm]a1.south east);
+            \node[font=\footnotesize, text=CustomBlue!50, anchor=north] at ([xshift=-15mm,yshift=-3mm]a1.south east) {previous work};
+        }
+        \uncover<2->{
+            \node[hl, right=of a1] (a2) {\textbf{2. Real-world data}\\$\triangleright$ Observe use cases in natural settings\\$\triangleright$ Collect annotations and preference data};
+            \node[font=\footnotesize, text=CustomOrange, anchor=north] at ([xshift=2.5mm,yshift=-3mm]a2.south east) {this work};
+        }
+        \uncover<3->{
+            \node[hl, right=of a2] (a3) {\textbf{3. Evaluation framework}\\Semi-automated evaluation of LLMs};
+        }
+        \uncover<2->{
+            \draw[CustomOrange, thick] ([yshift=-3mm]a2.south west) -- ([yshift=-3mm]a3.south east);
+        }
+    \end{tikzpicture}
+
+    \vfill
+
+    \uncover<3->{\rqbox{How can we automatically assess the pedagogical capabilities of AI tutors in real-world settings?}}
+\end{frame}
+
+\begin{frame}{Related Work}
+
+    \begin{itemize}
+        \item 
+    \end{itemize}
+    
+
+\end{frame}
+
+\section{Methodology}
+
+\subsection{Data Collection}
+
+\begin{frame}{Data Collection}
+
+    % => public 1 : tâches étudiants
+    % => public 2 : annotation enseignants
+
+    \begin{block}<1->{Labelling}
+        \begin{itemize}
+            \item Pairwise preference
+            \begin{itemize}
+                \item \textbf{Three-way choice:} Model A / Model B / Tie
+            \end{itemize}
+            \item Pointwise preference
+            \begin{itemize}
+                \item \textbf{Absolute ratings:} 5-point Likert scale
+            \end{itemize}
+            \item Pedagogical labels \parencite{maurya_unifying_2025,pal_chowdhury_educators_2025,nazaretsky_can_2026,edgell_towards_2026}
+            \begin{itemize}
+                \item \textbf{Surface-level:} Correctness, Relevance, Conciseness
+                \item \textbf{Higher-order:} Completeness, Scaffolding, Understandability
+            \end{itemize}
+            \item Qualitative feedback
+        \end{itemize}
+    \end{block}
+
+\end{frame}
+
+\begin{frame}{Data Collection}
+    
+    \begin{block}<1->{Data collection setting}
+        \begin{itemize}
+            \item 8 LLMs
+            \begin{itemize}
+                \item 4 providers: OpenAI, Gemini, DeepSeek, Mistral
+                \item Smaller and larger variants in each family
+            \end{itemize}
+            \item Blind setting
+        \end{itemize}
+    \end{block}
+
+\end{frame}
+
+
+\subsection{Data Collection Platform}
+
+    % - Blind randomised setting
+    % - Designed to ease cognitive load and reduce biases in data
+    % - Funnelling through increasingly more precise feedback
+    % - Adapted version for teacher annotation
+
+\begin{frame}{Data Collection Platform}
+    \begin{figure}
+        \centering
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (img) at (0,0)
+                {\includegraphics[width=0.70\linewidth]{litteratia_example.png}};
+            \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+                \useasboundingbox (0,-0.12) rectangle (1,1.12);
+
+                % User query
+                \draw<2->[ovbox] (0.405,0.872) rectangle (0.969,0.922);
+                \node<2->[ovlab] (uq) at (0.69,1.07) {User query};
+                \draw<2->[ovarr] (uq.south) -- (0.69,0.926);
+
+                % Model responses
+                \draw<2->[ovbox] (0.033,0.086) rectangle (0.493,0.850);
+                \draw<2->[ovbox] (0.506,0.086) rectangle (0.966,0.850);
+                \node<2->[ovlab] (ma) at (0.263,-0.07) {Model A response};
+                \node<2->[ovlab] (mb) at (0.736,-0.07) {Model B response};
+                \draw<2->[ovarr] (ma.north) -- (0.263,0.082);
+                \draw<2->[ovarr] (mb.north) -- (0.736,0.082);
+            \end{scope}
+        \end{tikzpicture}
+        \caption{\centering\footnotesize Screenshot of the data collection platform, forked from \href{https://comparia.beta.gouv.fr}{\texttt{compar:IA}} \parencite{termignon_comparia_2026}}
+        \label{fig:litteratia_example}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Data Collection Platform}
+    \begin{figure}
+        \centering
+        \begin{tikzpicture}
+            \node[anchor=south west, inner sep=0] (img) at (0,0)
+                {\includegraphics[width=0.98\linewidth]{litteratia_preference_data.png}};
+            \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+                \useasboundingbox (0,0) rectangle (1,1);
+
+                % Pairwise preference
+                \draw<2->[ovbox] (0.355,0.785) rectangle (0.647,0.892);
+                \node<2->[ovlab, anchor=west] (l1) at (0.73,0.838) {Pairwise preference};
+                \draw<2->[ovarr] (l1.west) -- (0.651,0.838);
+
+                % Likert scale
+                \draw<2->[ovbox] (0.370,0.715) rectangle (0.632,0.770);
+                \node<2->[ovlab, anchor=west] (l2) at (0.73,0.700) {Likert scale (1--5)};
+                \draw<2->[ovarr] (l2.west) -- (0.636,0.735);
+
+                % Pedagogical labels
+                \draw<2->[ovbox] (0.385,0.368) rectangle (0.617,0.648);
+                \node<2->[ovlab, anchor=west] (l3) at (0.73,0.500) {Pedagogical labels};
+                \draw<2->[ovarr] (l3.west) -- (0.621,0.500);
+
+                % Qualitative feedback
+                \draw<2->[ovbox] (0.430,0.058) rectangle (0.572,0.246);
+                \node<2->[ovlab, anchor=west] (l4) at (0.73,0.150) {Qualitative feedback};
+                \draw<2->[ovarr] (l4.west) -- (0.576,0.150);
+            \end{scope}
+        \end{tikzpicture}
+        \caption{\centering Annotation section on the data collection platform.}
+        \label{fig:litteratia_preference_data}
+    \end{figure}
+\end{frame}
+
+\begin{frame}[standout]{\dots}
+    
+\end{frame}
+
+\begin{frame}{Collected Data}
+    \begin{block}<1->{Real-world data}
+        \begin{itemize}
+            \item 49 relevant conversations kept (out of 263 collected)
+            \item 23 learners (including 9 enrolled in FFL courses)
+            \item 2 teachers (from Université de Lorraine)
+            \item Augmented with synthetic data
+        \end{itemize}
+    \end{block}
+
+    \begin{block}<2->{Use cases \parencite{nassau_generative_2025}}
+        \begin{itemize}
+            \item Grammar and vocabulary questions
+            \item Correction of written productions
+            \item Cultural questions
+            \item Translation questions
+            \item (Irrelevant questions)
+            \item \dots
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Collected Data -- Example}
+
+    \begin{itemize}
+        \setlength{\itemindent}{-5mm}
+        \item \textbf{Learner query:} \textit{\enquote{How do I say hey guys let's go for a drink ( with some excitement)}}
+    \end{itemize}
+
+    \vspace{-1mm}
+
+    \begin{columns}[T]
+        \begin{column}{0.37\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamercolor{block title}{bg=CustomBlue, fg=white}
+            \setbeamercolor{block body}{bg=CustomBlue!8, fg=black}
+            \begin{block}{Model A (\texttt{gpt-5.4})}
+                Great question -- and nice instinct to ask about the \textbf{tone} too!
+                \vskip 1mm
+                
+                In French, if you want to say \textbf{“Hey guys, let’s go for a drink!”} with some excitement, a very natural option is: \textbf{Eh les gars, on va boire un verre~?}
+            \end{block}
+            }
+        \end{column}
+        
+        \begin{column}{0.60\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamercolor{block title}{bg=CustomBlue, fg=white}
+            \setbeamercolor{block body}{bg=CustomBlue!8, fg=black}
+            \begin{block}{Model B (\texttt{deepseek-v4-flash})}
+                C'est une excellente idée~! Pour exprimer l'excitation, tu peux ajouter des petits mots comme \textbf{« Allez~! »} ou \textbf{« Hé~! »} en début de phrase.
+                Pour dire « guys » de façon naturelle et informelle, on utilise souvent \textbf{« les gars »}.
+                Et pour « let's go for a drink », l'expression typique est \textbf{« on va prendre un verre »} (ou, plus familier, \textbf{« on va boire un coup »}).
+                Maintenant, \textit{à toi de jouer}~! Comment assembler ces éléments pour former une invitation pleine d'entrain~? Essaie de faire ta propre phrase, et je t'aiderai à l'ajuster si besoin.
+            \end{block}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Collected Data}
+    \begin{block}<1->{Synthetic data}
+        \begin{itemize}
+            \item<1-> 3 main sources
+            \begin{itemize}
+                \item<1-> \textbf{General purpose:} \textit{French Stack Exchange}
+                \item<1-> \textbf{Written productions:} \textit{Written Production in Learner French Corpus} \parencite{lindqvist_written_2026}
+                \item<1-> \textbf{Transcribed oral productions:} \textit{French Learner Language Oral Corpora} \parencite{myles_french_2006}
+            \end{itemize}
+            % Random subset
+            \item<1-> 16,000+ synthetic conversations generated
+            \begin{itemize}
+                \item<1-> Same 8 models used
+                \item<1-> \textbf{5 system prompts:} original + 2x2 crossed personas (teacher, advisor) and tones (casual, guided) \parencite{nassau_generative_2025}
+            \end{itemize}
+            \item<1-> Annotation by LLM judges
+        \end{itemize}
+    \end{block}
+
+    % transition : we wanna know if annotations are relevant
+    % expliciter qu'on veut généraliser et propager les annotations sur le corpus synthétique
+
+\end{frame}
+
+\begin{frame}{Collected Data -- Example}
+
+    \begin{itemize}
+        \item \textbf{System prompts given to LLMs}
+    \end{itemize}
+
+    \scriptsize
+
+    % Row 1: Casual and Guided tones
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamercolor{block title}{bg=CustomBlue, fg=white}
+            \setbeamercolor{block body}{bg=CustomBlue!8, fg=black}
+            \setbeamertemplate{itemize item}{\usebeamertemplate{itemize subitem}}
+            \begin{block}{Casual}
+                \begin{itemize}
+                    \item Not too rigid or formal
+                    \item Simple and accessible language
+                    \item Friendly and approachable
+                \end{itemize}
+            \end{block}}
+        \end{column}
+        \hfill
+        \begin{column}{0.49\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamercolor{block title}{bg=CustomBlue!80!black, fg=white}
+            \setbeamercolor{block body}{bg=CustomBlue!8, fg=black}
+            \setbeamertemplate{itemize item}{\usebeamertemplate{itemize subitem}}
+            \begin{block}{Guided}
+                \begin{itemize}
+                    \item Step-by-step explanations
+                    \item Encourage critical thinking and reflection
+                    \item No direct answer
+                \end{itemize}
+            \end{block}}
+        \end{column}
+    \end{columns}
+
+    \vspace{5mm}
+
+    % Row 2: Advisor and Teacher personas
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamercolor{block title}{bg=CustomOrange!80!white, fg=white}
+            \setbeamercolor{block body}{bg=CustomOrange!8, fg=black}
+            \setbeamertemplate{itemize item}{\usebeamertemplate{itemize subitem}}
+            \begin{block}{Advisor}
+                \begin{itemize}
+                    \item Provide guidance and support for language learning
+                    \item Give tips, resources and anecdotes
+                    \item Support learning methodology and motivation
+                \end{itemize}
+            \end{block}}
+        \end{column}
+        \hfill
+        \begin{column}{0.49\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamercolor{block title}{bg=CustomOrange, fg=white}
+            \setbeamercolor{block body}{bg=CustomOrange!8, fg=black}
+            \setbeamertemplate{itemize item}{\usebeamertemplate{itemize subitem}}
+            \begin{block}{Teacher}
+                \begin{itemize}
+                    \item Ensure students master linguistic structures
+                    \item Correct errors
+                    \item Foster reflection on errors and guide progress
+                \end{itemize}
+            \end{block}}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+\subsection{Evaluation}
+
+\begin{frame}{Annotation}
+    \begin{block}<1->{LLM-as-a-Judge}
+        \begin{itemize}
+            \item Reproduce the human judgement process with LLMs
+            \item Two open-weights models (\texttt{phi4} \& \texttt{qwen3})
+            \item Fed with examples from the teacher-annotated dataset (few-shot ICL)
+        \end{itemize}
+    \end{block}
+    
+\end{frame}
+
+\begin{frame}{Evaluation}
+
+    \rqbox{Do teachers agree with learners? With each other?}
+
+    \begin{block}<1->{Computing Agreement}
+        \begin{itemize}
+            \item \textbf{Among teachers:} Bootstrapped Krippendorff's $\alpha$
+            \item \textbf{Between teachers and learners:} Gwet's $AC_1$ (alternative to Cohen's $\kappa$)
+            \item Computed on pairwise, pointwise, and label dimensions
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{Results}
+
+% exemple message jugé complet par les étudiants / imcomplet par les profs
+
+\subsection{Learners and Teachers Judge Differently}
+
+\begin{frame}{Learners and Teachers Judge Differently}
+    \begin{figure}
+        
+    \centering
+    \begin{tikzpicture}[x=0.085cm, y=0.65cm, font=\scriptsize]
+        % legend
+        \fill[CustomBlue] (0,0.25) rectangle (4,0.75);
+        \node[anchor=west] at (5,0.5) {Learners};
+        \fill[CustomOrange] (24,0.25) rectangle (28,0.75);
+        \node[anchor=west] at (29,0.5) {Teachers};
+
+        \foreach \lab/\lv/\tv [count=\i] in {%
+            Correct/27.0/19.5, Relevant/37.8/26.8, Concise/37.8/19.5,
+            Complete/43.2/9.8, Scaffolding/40.5/22.0, Understandable/64.9/56.1} {
+            \ifnum\i=4
+                \node[anchor=east] at (-1,-\i) {\textbf{\lab}};
+            \else
+                \node[anchor=east] at (-1,-\i) {\lab};
+            \fi
+            \fill[CustomBlue]   (0,-\i+0.05) rectangle (\lv,-\i+0.45);
+            \fill[CustomOrange] (0,-\i-0.45) rectangle (\tv,-\i-0.05);
+            \ifnum\i=4
+            \node[anchor=west] at (\lv,-\i+0.25) {\textbf{\lv}\%};
+            \node[anchor=west] at (\tv,-\i-0.25) {\textbf{\tv}\%};
+            \else
+            \node[anchor=west] at (\lv,-\i+0.25) {\lv\%};
+            \node[anchor=west] at (\tv,-\i-0.25) {\tv\%};
+            \fi
+            \ifnum\i=4
+                \draw[red!70!black, thick]
+                    (53.5,-\i+0.25) -- (56,-\i+0.25) -- (56,-\i-0.25) -- (53.5,-\i-0.25);
+                \draw[red!70!black, thick] (56,-\i) -- (59,-\i);
+                \node[anchor=west, text=red!70!black] at (59,-\i) {\textbf{$p\approx0.0018$}};
+            \fi
+        }
+    \end{tikzpicture}
+    \caption{Share of answers tagged with each label. Pairwise $\chi^2$ tests are computed to assess significance ($p<\frac{0.05}{6}$).}
+    \end{figure}
+
+    \vspace{-4mm}
+
+    \begin{itemize}
+        \item<1-> \textbf{Learners are more lenient:} all 6 categories of pedagogical labels are chosen more often (binomial test: $p<0.05$)
+        \item<1-> \textbf{Teachers are more indecisive:} 42.0\% \textit{vs.} 18.4\% of ties (Fisher's exact test: $p<0.01$)
+    \end{itemize}
+
+\end{frame}
+
+% option : moyenne des notes par modèle (spider graph) => élèves vs profs | 1 axe par label ; 1 graph par famille de modèles
+
+\subsection{No Substantial Agreement}
+
+\begin{frame}{No Substantial Agreement}
+    \begin{figure}
+    \centering
+    \begin{tikzpicture}[x=5cm, y=0.85cm, font=\small]
+        % axis
+        \draw[-] (-1.0,0) -- (1.0,0);
+        \foreach \tk in {-1.0,-0.5,0,0.5,1.0} {
+            \draw (\tk,0) -- (\tk,-0.08) node[below, font=\scriptsize] {\tk};
+        }
+        \node[font=\scriptsize, anchor=north west] at (0.0,-0.45) {Krippendorff's $\alpha$};
+
+        % zero + thresholds
+        \draw[dashed, red!70!black] (-0.667,0) -- (-0.667,3.0);
+        \node[font=\scriptsize, text=red!70!black, anchor=south, align=center] at (-0.667,3.0)
+        {substantial disagreement\\($\alpha\leq-0.667$)};
+        \draw[dotted, gray] (0,0) -- (0,3);
+        \draw[dashed, red!70!black] (0.667,0) -- (0.667,3.0);
+        \node[font=\scriptsize, text=red!70!black, anchor=south, align=center] at (0.667,3.0)
+            {substantial agreement\\($\alpha\geq0.667$)};
+        \node[font=\scriptsize, anchor=south, align=center] at (0.0,3.0)
+            {agreement by chance\\($\alpha=0$)};
+        % pairwise
+        \node[font=\scriptsize, anchor=south west] at (-0.6,2.2) {Pairwise preferences: $\alpha\approx0.06$ [$-0.33$, $0.42$]};
+        \draw[|-|, very thick, CustomBlue] (-0.329,2.0) -- (0.420,2.0);
+        \fill[CustomBlue] (0.056,2.0) circle (3pt);
+
+        % Likert
+        \node[font=\scriptsize, anchor=south west] at (-0.6,1.0) {Likert ratings: $\alpha\approx0.30$ [$-0.56$, $0.76$]};
+        \draw[|-|, very thick, CustomBlue] (-0.556,0.8) -- (0.764,0.8);
+        \fill[CustomBlue] (0.299,0.8) circle (3pt);
+    \end{tikzpicture}
+    \caption{Agreement scores between teachers.}
+    \end{figure}
+
+    \vspace{-1mm}
+    \begin{itemize}
+        \item<1-> No substantial agreement can be established
+        \item<1-> \textbf{Teachers \textit{vs.} learners:} even when both prefer the same answer, they still disagree on \textit{why}:
+        \begin{itemize}
+            \item <1-> $AC_1 \le 0.6, p>0.05$ on all labels but one
+            \item <1-> One of the two teachers agreed with learners on the label ``correctness'' (raw agreement $\approx 83.3\%$, $AC_1 \approx 0.80$, $p < 0.001$)
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\subsection{Our LLM Judges Are Biased and Misaligned}
+
+\begin{frame}{Our LLM Judges Are Biased and Misaligned}
+    \centering
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{*{3}{>{\centering\arraybackslash}m{0.3\textwidth}}}
+        % Ligne 1 : titres (alignés en haut)
+        \topcell{\textbf{Position}} & \topcell{\textbf{Verbosity}} & \topcell{\textbf{Agreement with humans}} \\[1mm]
+        % Ligne 2 : métriques (centrées verticalement dans leur cellule)
+        \bignumpar{45$.$5$\%$}{\scriptsize\texttt{phi4}\par}\vspace{1mm}\bignumpar{60$.$9$\%$}{\scriptsize\texttt{qwen3}\par}
+        & \bignumpar{$\rho\approx$ 0$.$83}{\scriptsize\texttt{qwen3}, $p<0.05$\par}
+        & \bignumpar{$AC_1\approx$ 0$.$0}{\scriptsize 0.025 (\texttt{phi4}), 0.005 (\texttt{qwen3})\par} \\[-4mm]
+        % Ligne 3 : explications (alignées en haut, même ligne de départ)
+        \topcell{\footnotesize Same preferred response when A and B are swapped}
+        & \topcell{\footnotesize Mean model output length \textit{vs.} likelihood of winning a duel within the pool}
+        & \topcell{\footnotesize Raw agreement: 33.3\% on $N=30$ random items (uniform chance level)} \\
+    \end{tabular}
+
+    \vfill
+
+    \begin{itemize}
+        \item<1-> Position and verbosity biases should be scrutinised
+        \item<1-> Low agreement may partly reflect the inconsistency of human annotations
+    \end{itemize}
+\end{frame}
+
+\section{Conclusion}
+
+\subsection{Conclusion}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item <1-> \textbf{Main takeaways}
+        \begin{itemize}
+            \item <1-> Learners and teachers diverge in their perceptions of AI tutors
+            \item <1-> Expert annotations are not necessarily consistent
+            \item <1-> Our LLM judges cannot be reliably used as is
+            \item <1-> Before using them at scale, they need to be validated against a consistent reference
+        \end{itemize}
+    \end{itemize}
+
+    \begin{itemize}
+        \item <2-> \textbf{Limitations}
+        \begin{itemize}
+            \item <2-> Real-world dataset size (23 learners, 2 teachers, 49 conversations)
+            \item <2-> Limited exploitation of the synthetic corpus
+            \item <2-> LLM judges guided with ICL only
+            \item <2-> Aggregation of subjective human perceptions into a single score
+        \end{itemize}
+    \end{itemize}
+
+    \begin{itemize}
+        \item <3-> \textbf{Future work}
+        \begin{itemize}
+            \item <3-> Investigate differences in perceptions between learners \textit{vs.} teachers
+            \item <3-> Fine-tuning, HITL approaches, and other languages
+            \item <3-> Cluster pedagogical postures for a more fine-grained assessment
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+{
+    \setbeamertemplate{footline}{}
+    \begin{frame}[noframenumbering,standout]
+        Thank you!\\[3mm]
+        \centering
+        \qrcode[height=2.4cm]{https://aclanthology.org/2026.nlp4call-1.4}\\[1mm]
+        {\scriptsize Paper, code and datasets}
+        \\[3mm]
+        {\centering\footnotesize \href{mailto:emile.alexandre@loria.fr}{emile.alexandre@loria.fr}~/~\href{mailto:yannick.parmentier@loria.fr}{yannick.parmentier@loria.fr}}
+    \end{frame}
+}
+
+\appendix
+
+\begin{frame}[allowframebreaks, plain]{References}
+    \printbibliography[heading=none]
+\end{frame}
+
+\end{document}
