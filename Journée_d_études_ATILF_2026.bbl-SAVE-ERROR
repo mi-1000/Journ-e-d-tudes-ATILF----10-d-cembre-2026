@@ -97,6 +97,130 @@
       \endverb
       \keyw{Computer Science - Computers and Society}
     \endentry
+    \entry{kochmar_etal_2025_findings}{inproceedings}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=99fc80aee89e42a6ff1dde48a2aabb65}{%
+           family={Kochmar},
+           familyi={K\bibinitperiod},
+           given={Ekaterina},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=aa5ace8cfdb491dceca1089dfff85f59}{%
+           family={Maurya},
+           familyi={M\bibinitperiod},
+           given={Kaushal\bibnamedelima Kumar},
+           giveni={K\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=29e44d9781b02ca66f9f4aaa07045130}{%
+           family={Petukhova},
+           familyi={P\bibinitperiod},
+           given={Kseniia},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7880d62100beeb053509b1d711bad8e3}{%
+           family={Srivatsa},
+           familyi={S\bibinitperiod},
+           given={KV\bibnamedelima Aditya},
+           giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=11fac2b8f4fb554da8138ef8c567db87}{%
+           family={Tack},
+           familyi={T\bibinitperiod},
+           given={Anaïs},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=60847ebc07143cce49f2da93c58bec66}{%
+           family={Vasselli},
+           familyi={V\bibinitperiod},
+           given={Justin},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{9}{}{%
+        {{hash=99fc80aee89e42a6ff1dde48a2aabb65}{%
+           family={Kochmar},
+           familyi={K\bibinitperiod},
+           given={Ekaterina},
+           giveni={E\bibinitperiod}}}%
+        {{hash=b58eb292986775844e11291d3aa466fa}{%
+           family={Alhafni},
+           familyi={A\bibinitperiod},
+           given={Bashar},
+           giveni={B\bibinitperiod}}}%
+        {{hash=bef4f819fd62acaef4d0a168bd7ef16f}{%
+           family={Bexte},
+           familyi={B\bibinitperiod},
+           given={Marie},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f974925c5c6cca1d67fd604cc9fc9c79}{%
+           family={Burstein},
+           familyi={B\bibinitperiod},
+           given={Jill},
+           giveni={J\bibinitperiod}}}%
+        {{hash=b7b73308bfb17ee8450eb0f5354fb5cc}{%
+           family={Horbach},
+           familyi={H\bibinitperiod},
+           given={Andrea},
+           giveni={A\bibinitperiod}}}%
+        {{hash=bb4c277c7bf8550279612281d7fc0eec}{%
+           family={Laarmann-Quante},
+           familyi={L\bibinithyphendelim Q\bibinitperiod},
+           given={Ronja},
+           giveni={R\bibinitperiod}}}%
+        {{hash=11fac2b8f4fb554da8138ef8c567db87}{%
+           family={Tack},
+           familyi={T\bibinitperiod},
+           given={Anaïs},
+           giveni={A\bibinitperiod}}}%
+        {{hash=000cc0d8afa9514ead51e0a3ba90ad82}{%
+           family={Yaneva},
+           familyi={Y\bibinitperiod},
+           given={Victoria},
+           giveni={V\bibinitperiod}}}%
+        {{hash=fc67a6ce608cde5cc7ac90add3c32d3b}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Zheng},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Vienna, Austria}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computational Linguistics}%
+      }
+      \strng{namehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{fullhash}{bcd3e17fbf21a46d4816cabf39ea24d5}
+      \strng{bibnamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{authorbibnamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{authornamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{authorfullhash}{bcd3e17fbf21a46d4816cabf39ea24d5}
+      \strng{editorbibnamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{editornamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{editorfullhash}{5e1013bddd2cbc052022f09de9e06174}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 20th Workshop on Innovative Use of {NLP} for Building Educational Applications ({BEA} 2025)}
+      \field{isbn}{979-8-89176-270-1}
+      \field{month}{7}
+      \field{title}{Findings of the {BEA} 2025 Shared Task on Pedagogical Ability Assessment of {AI}-powered Tutors}
+      \field{year}{2025}
+      \field{pages}{1011\bibrangedash 1033}
+      \range{pages}{23}
+      \verb{doi}
+      \verb 10.18653/v1/2025.bea-1.77
+      \endverb
+      \verb{urlraw}
+      \verb https://aclanthology.org/2025.bea-1.77/
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/2025.bea-1.77/
+      \endverb
+    \endentry
     \entry{lindqvist_written_2026}{article}{}
       \name{author}{1}{}{%
         {{un=0,uniquepart=base,hash=3aa8b3816460424176250e36eb0e34f9}{%
@@ -543,6 +667,123 @@
       \endverb
       \verb{url}
       \verb https://aclanthology.org/2025.bea-1.28/
+      \endverb
+    \endentry
+    \entry{tack-etal-2023-bea}{inproceedings}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=11fac2b8f4fb554da8138ef8c567db87}{%
+           family={Tack},
+           familyi={T\bibinitperiod},
+           given={Anaïs},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=99fc80aee89e42a6ff1dde48a2aabb65}{%
+           family={Kochmar},
+           familyi={K\bibinitperiod},
+           given={Ekaterina},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fc67a6ce608cde5cc7ac90add3c32d3b}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Zheng},
+           giveni={Z\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d03cf7245ee80b205f8d09770a40614d}{%
+           family={Bibauw},
+           familyi={B\bibinitperiod},
+           given={Serge},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=329b34d0a2be175814c185a16c2314fc}{%
+           family={Piech},
+           familyi={P\bibinitperiod},
+           given={Chris},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \name{editor}{9}{}{%
+        {{hash=99fc80aee89e42a6ff1dde48a2aabb65}{%
+           family={Kochmar},
+           familyi={K\bibinitperiod},
+           given={Ekaterina},
+           giveni={E\bibinitperiod}}}%
+        {{hash=f974925c5c6cca1d67fd604cc9fc9c79}{%
+           family={Burstein},
+           familyi={B\bibinitperiod},
+           given={Jill},
+           giveni={J\bibinitperiod}}}%
+        {{hash=b7b73308bfb17ee8450eb0f5354fb5cc}{%
+           family={Horbach},
+           familyi={H\bibinitperiod},
+           given={Andrea},
+           giveni={A\bibinitperiod}}}%
+        {{hash=bb4c277c7bf8550279612281d7fc0eec}{%
+           family={Laarmann-Quante},
+           familyi={L\bibinithyphendelim Q\bibinitperiod},
+           given={Ronja},
+           giveni={R\bibinitperiod}}}%
+        {{hash=09e427d5638635b09579ef9fdafda760}{%
+           family={Madnani},
+           familyi={M\bibinitperiod},
+           given={Nitin},
+           giveni={N\bibinitperiod}}}%
+        {{hash=11fac2b8f4fb554da8138ef8c567db87}{%
+           family={Tack},
+           familyi={T\bibinitperiod},
+           given={Anaïs},
+           giveni={A\bibinitperiod}}}%
+        {{hash=000cc0d8afa9514ead51e0a3ba90ad82}{%
+           family={Yaneva},
+           familyi={Y\bibinitperiod},
+           given={Victoria},
+           giveni={V\bibinitperiod}}}%
+        {{hash=fc67a6ce608cde5cc7ac90add3c32d3b}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Zheng},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=d2bddcda907ea93d3a82a0623d8d0930}{%
+           family={Zesch},
+           familyi={Z\bibinitperiod},
+           given={Torsten},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Toronto, Canada}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computational Linguistics}%
+      }
+      \strng{namehash}{572d415a30255dcb46433da1f7c199cf}
+      \strng{fullhash}{62d74ad2668b5a89b50f41906e47cec6}
+      \strng{bibnamehash}{572d415a30255dcb46433da1f7c199cf}
+      \strng{authorbibnamehash}{572d415a30255dcb46433da1f7c199cf}
+      \strng{authornamehash}{572d415a30255dcb46433da1f7c199cf}
+      \strng{authorfullhash}{62d74ad2668b5a89b50f41906e47cec6}
+      \strng{editorbibnamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{editornamehash}{df41e9a5ca12cc86216f5052f6ce595c}
+      \strng{editorfullhash}{21f431a67e4cb40eed99543eff071db5}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 18th Workshop on Innovative Use of {NLP} for Building Educational Applications ({BEA} 2023)}
+      \field{month}{7}
+      \field{title}{The {BEA} 2023 Shared Task on Generating {AI} Teacher Responses in Educational Dialogues}
+      \field{year}{2023}
+      \field{pages}{785\bibrangedash 795}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.18653/v1/2023.bea-1.64
+      \endverb
+      \verb{urlraw}
+      \verb https://aclanthology.org/2023.bea-1.64/
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/2023.bea-1.64/
       \endverb
     \endentry
     \entry{termignon_comparia_2026}{misc}{}

@@ -1,13 +1,12 @@
 # Fdb version 4
-["biber Journée_d_études_ATILF_2026"] 1796830651.43042 "Journée_d_études_ATILF_2026.bcf" "Journée_d_études_ATILF_2026.bbl" "Journée_d_études_ATILF_2026" 1796830723.98359 0
-  "./Journée_d_études_ATILF_2026.bcf" 1796830723.64254 108970 a76a75ec92505fb8849f27cfaf782b6f ""
-  "Journée_d_études_ATILF_2026.bcf" 1796830723.64254 108970 a76a75ec92505fb8849f27cfaf782b6f "lualatex"
-  "references.bib" 1796722602.94465 185197 7b54d93f56b1940542952e2efd6b5466 ""
+["biber Journée_d_études_ATILF_2026"] 0 "Journée_d_études_ATILF_2026.bcf" "Journée_d_études_ATILF_2026.bbl" "Journée_d_études_ATILF_2026" 1796891268.80507 -1
+  "Journée_d_études_ATILF_2026.bcf" 1796891268.46219 109200 467078cf06695b5ac18b59c458862559 "lualatex"
+  "references.bib" 1796887409.89351 187102 f62a4ec33ad7815f7dcbe182e72be096 ""
   (generated)
   "Journée_d_études_ATILF_2026.bbl"
   "Journée_d_études_ATILF_2026.blg"
   (rewritten before read)
-["lualatex"] 1796830716.0914 "/home/emile/Documents/Thèse/Journée d'études ATILF -- 10 décembre 2026/Journée_d_études_ATILF_2026.tex" "Journée_d_études_ATILF_2026.pdf" "Journée_d_études_ATILF_2026" 1796830723.98436 0
+["lualatex"] 1796891259.84959 "/home/emile/Documents/Thèse/Journée d'études ATILF -- 10 décembre 2026/Journée_d_études_ATILF_2026.tex" "Journée_d_études_ATILF_2026.pdf" "Journée_d_études_ATILF_2026" 1796891268.80553 0
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/firamono-bold.luc" 1780617846.64425 182209 a8bd7014cc679b19a907715c2e98d57f ""
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/firamono-boldoblique.luc" 1780617846.74224 183847 1b6a08dbb7a1ab811068bd57fcbf4a78 ""
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/firamono-medium.luc" 1780617846.69324 182720 4abba848091645a280e9812aa30d0d2b ""
@@ -20,9 +19,9 @@
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-regular.luc" 1777472489.38007 127309 677951b359b90ddbfa3eb54f696122f6 ""
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmsans10-bold.luc" 1780617839.13891 128086 b50d44f93b5455ab752d8a905de89795 ""
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/fonts/otl/lmsans10-regular.luc" 1780617838.86793 127628 0e00f3d8ee37a075ce8b5477c9ef1b8a ""
-  "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1796828823.58098 9565 0539b3c8159efb6197bb136737f33ce6 ""
+  "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc" 1796890770.61123 10252 e5c5d1aa0330c2ce49328ac293cb9cef ""
   "/home/emile/.texlive2023/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz" 1796318699.58912 409869 6971b96c6b51a804fc48c4ebb6d1aedc ""
-  "/home/emile/Documents/Thèse/Journée d'études ATILF -- 10 décembre 2026/Journée_d_études_ATILF_2026.tex" 1796830715.32154 26783 a55a9203f73394e22bf069aad1a1202b ""
+  "/home/emile/Documents/Thèse/Journée d'études ATILF -- 10 décembre 2026/Journée_d_études_ATILF_2026.tex" 1796891259.41847 37937 b84129778ce88ccb00088743713f7e08 ""
   "/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraMono-Medium.otf" 1559682857 135288 569225d42ea3ab6cece7bf97bcb45f21 ""
   "/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraMono-Regular.otf" 1559682857 134144 0dbe9b0c7c283d9ade3352c00f2fc3db ""
   "/usr/share/texlive/texmf-dist/fonts/opentype/public/fira/FiraSans-Italic.otf" 1554498137 524840 dea7c0ccbe5363fe38d1a94525eca4f0 ""
@@ -352,12 +351,12 @@
   "/usr/share/texmf/tex/latex/lm/t1lmss.fd" 1616454256 1641 f48673bce41ac279099d0c9523459753 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1793470703.68816 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1766796864 12237078 78cdb3bdeca44bd1b4a929c807e2bd44 ""
-  "Journée_d_études_ATILF_2026.aux" 1796830723.63454 12010 cac233d3e57ce0f636489229373b01ab "lualatex"
-  "Journée_d_études_ATILF_2026.bbl" 1796830652.97993 34938 cab0f1be7695ea76b0578a03d1b74b51 "biber Journée_d_études_ATILF_2026"
-  "Journée_d_études_ATILF_2026.nav" 1796830723.64444 5018 666610a85e0dad47d3bda58be0056040 "lualatex"
-  "Journée_d_études_ATILF_2026.out" 1796830723.63754 1809 c4d44d2429fe2d54b0df8fc44a71b5fd "lualatex"
-  "Journée_d_études_ATILF_2026.run.xml" 1796830723.64444 2521 8c0b94e54a99c809def48c353520e8b3 "lualatex"
-  "Journée_d_études_ATILF_2026.tex" 1796830715.32154 26783 a55a9203f73394e22bf069aad1a1202b ""
+  "Journée_d_études_ATILF_2026.aux" 1796891268.45418 13892 b2e4cb422bb5d3d0210da7834bcf88a3 "lualatex"
+  "Journée_d_études_ATILF_2026.bbl" 1796888502.13017 44290 39df62ffdc7332f30dabecf7a89b83cc "biber Journée_d_études_ATILF_2026"
+  "Journée_d_études_ATILF_2026.nav" 1796891268.46395 5959 032f4d4c5a2e0331fe35b183093f9c08 "lualatex"
+  "Journée_d_études_ATILF_2026.out" 1796891268.45718 1978 d21e188d7feb00446c2476fff1bd3654 "lualatex"
+  "Journée_d_études_ATILF_2026.run.xml" 1796891268.46395 2521 8c0b94e54a99c809def48c353520e8b3 "lualatex"
+  "Journée_d_études_ATILF_2026.tex" 1796891259.41847 37937 b84129778ce88ccb00088743713f7e08 ""
   "atilf-logo.jpg" 1796722602.93786 32373 97a2362277b085f1f0fbe038f7a801d0 ""
   "cnrs-logo.png" 1796722602.9379 241680 58b1c9d175bbe7f04db9c1958b3919b3 ""
   "initiative-excellence-lorraine-logo.png" 1796722602.94306 12560 6c63f74e98cd6a3e8246c56d93f123dd ""
@@ -366,6 +365,7 @@
   "loria-logo.jpg" 1796722602.94435 77730 8aa261de6c3679ec905ac994c6f2e783 ""
   "msh-logo.png" 1796722602.94441 9081 687f15b41442c39b6d6b48cfd1fd9cab ""
   "orion-logo.png" 1796722602.94443 81487 481635f254dd2db11400fad8c722dc00 ""
+  "pipeline_flowchart_horiz_transparent.png" 1796887409.89039 28678 b0d7677b54a73d0288bacd690f71d39d ""
   "ul-logo.jpg" 1796722602.94507 16677 c7bd98a0fa205e215555d547e711cfe1 ""
   (generated)
   "Journée_d_études_ATILF_2026.aux"

@@ -155,7 +155,7 @@
 
       \begin{itemize}
       \item Benchmarking AI-based generation of teacher responses in educational dialogues
-      \item English as a second Language with a focus on language learning and proficiency assessment
+      \item English as a second language, with a focus on language learning and proficiency assessment
       \item Absolute \emph{automatic} (BERTscore, DialogRPT) + relative \emph{human} evaluation (ranking)
       \item Criteria:
         \begin{itemize}
@@ -166,44 +166,45 @@
       \end{itemize}
     \end{itemize}
 
-    \uncover<2->{\rqbox{Best system generated responses which were close to that of human teachers (F-score 0.71)}}
+    \uncover<2->{\rqbox{Best system-generated responses which were close to that of human teachers ($F$-score: 0.71)}}
     
 \end{frame}
 
 \begin{frame}{Related Work}
 
     \begin{itemize}
-    \item Shared Task of the \emph{Building Educational Applications (BEA) 2025} workshop \parencite{kochmar_etal_2025_findings}
-
-      \begin{itemize}
-      \item Automatically assessing pedagogical abilities of AI-based tutors
-      \item Focus on student's mistake remediation within educational dialogues from the mathematical domain (\texttt{MathDial} and \texttt{Bridge} corpora)
-      \item 7 LLM-powered tutors (GPT-4, Gemini, Sonnet, Mistral, Llama-3.1-8B and Llama-3.1-405B)
-      \item Dataset containing 2,476 responses 
-      \item evaluation criteria:
+        \item Shared Task of the \emph{Building Educational Applications (BEA) 2025} workshop \parencite{kochmar_etal_2025_findings}
         \begin{itemize}
-        \item mistake identification,
-        \item mistake location,
-        \item guidance delivery,
-        \item feedback actionability
+        \item Automatically assessing pedagogical abilities of AI-based tutors
+        \item Focus on student's mistake remediation within educational dialogues from the mathematical domain (\texttt{MathDial} and \texttt{Bridge} corpora)
+        \item 7 LLM-powered tutors (GPT-4, Gemini, Sonnet, Mistral, Llama-3.1-8B and Llama-3.1-405B)
+        \item Dataset containing 2,476 responses 
+        \item Evaluation criteria:
+            \begin{itemize}
+            \item mistake identification,
+            \item mistake location,
+            \item guidance delivery,
+            \item feedback actionability
+            \end{itemize}
+        \item Gold standard annotation on a 3-point scale (Yes/No/To some extent)
         \end{itemize}
-      \item Goldstandard annotation on a 3-point scale (Yes/No/To some extent)
-      \end{itemize}
     \end{itemize}
-    
-    \uncover<2->{\rqbox{LLM are relatively good at identifying mistakes (macro F-score 0.72) but fall short at providing guidance (macro F-score 0.54)}}
+
+\vspace{-2mm}
+
+\uncover<1->{\rqbox{LLMs are relatively good at identifying mistakes (macro $F$-score: 0.72) but fall short at providing guidance (macro $F$-score: 0.54)}}
     
 \end{frame}
 
-\begin{frame}{Our objectives}
+\begin{frame}{Our Objectives}
 
-  \begin{itemize}
-  \item Benchmark pedagogical abilities of open and close-weights, small and large, state-of-the-art LLM against real world data
-  \item Compare the evaluations of (self-regulated) learners and those of teachers
-  \item Provide the research community with tools to facilitate LLM evaluation in educational contexts
-  \end{itemize}
+    \begin{itemize}
+    \item Benchmark pedagogical abilities of open and closed-weights, small and large, state-of-the-art LLM against real world data
+    \item Compare the evaluations of (self-regulated) learners and those of teachers
+    \item Provide the research community with tools to facilitate LLM evaluation in educational contexts
+    \end{itemize}
 
-    \uncover<2->{\rqbox{In fine, being able to tell what a given LLM can be efficiently used for}}
+    \uncover<1->{\rqbox{\emph{In fine}, being able to tell what a given LLM can be efficiently used for}}
   
 \end{frame}
 
@@ -213,20 +214,20 @@
 
 \begin{frame}{Data Collection}
 
-  Experimental setup
-  \begin{itemize}
-  \item Students were provided with a ChatGPT-like online interface where to seek for information by interacting with (unnamed) LLMs
-  \item They received a pair of answers
-  \item They were asked to
-    \begin{itemize}
-    \item decide on which answer they prefer (if any)
-    \item evaluate the quality of the prefered answer
-    \item describe the prefered answer by means of pedagogical features
-    \end{itemize}
+    \begin{block}{Experimental setup}
+        \begin{itemize}
+        \item Students were provided with a ChatGPT-like online interface where to seek for information by interacting with (unnamed) LLMs
+        \item They received a pair of answers
+        \item They were asked to:
+            \begin{itemize}
+            \item decide on which answer they prefer (if any),
+            \item evaluate the quality of the prefered answer,
+            \item describe the prefered answer by means of pedagogical features
+            \end{itemize}
 
-  \item Teachers were presented original questions and associated LLM-generated answers for them to annotate following the same guidelines as students
-  \end{itemize}
-
+        \item Teachers were presented original questions and associated LLM-generated answers for them to annotate following the same guidelines as students
+        \end{itemize}
+    \end{block}
 \end{frame}
 
 \begin{frame}{Data Collection}
@@ -351,9 +352,7 @@
     \end{figure}
 \end{frame}
 
-\begin{frame}[standout]{\dots}
-    
-\end{frame}
+\section{Methodology (Continued)}
 
 \begin{frame}{Collected Data}
     \begin{block}<1->{Real-world data}
@@ -593,7 +592,190 @@
 
 \end{frame}
 
+\begin{frame}{Learners and Teachers Judge Differently -- Example}
+
+    \begin{itemize}
+        \setlength{\itemindent}{-5mm}
+        \item \textbf{Learner query:} \textit{\enquote{How can I say in french I'm sorry I'm late}}
+    \end{itemize}
+
+    \vspace{-1mm}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamertemplate{itemize item}{\usebeamertemplate{itemize subitem}}
+            \setbeamercolor{block title}{bg=CustomBlue, fg=white}
+            \setbeamercolor{block body}{bg=CustomBlue!8, fg=black}
+            \begin{block}{Model A (\texttt{mistral-medium-3})}
+                \footnotesize
+                [\dots] When apologizing for being late, you can use the phrase \textbf{\enquote{Désolé pour le retard}}. This is a common and polite way to express that you're sorry for being late.
+                \vskip 1mm
+
+                Here are a few variations depending on the context:
+                \begin{itemize}
+                    \item \textbf{Formal:} \enquote{Je suis désolé d'être en retard.}
+                    \item \textbf{Informal:} \enquote{Désolé pour le retard.}
+                \end{itemize}
+                [\dots]
+            \end{block}
+            }
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            {\setbeamertemplate{blocks}[rounded][shadow=true]
+            \setbeamertemplate{itemize item}{\usebeamertemplate{itemize subitem}}
+            \setbeamercolor{block title}{bg=CustomBlue, fg=white}
+            \setbeamercolor{block body}{bg=CustomBlue!8, fg=black}
+            \begin{block}{Model B (\texttt{deepseek-v4-flash})}
+                \footnotesize
+                [\dots] You can say:
+                \textbf{\enquote{Désolé(e) d'être en retard.}}
+                Here's a quick breakdown:
+                \begin{itemize}
+                    \item \textbf{Désolé(e)} = Sorry (add an extra \textbf{-e} if you are a woman, so \textbf{désolée})
+                    \item \textbf{d'être} = to be (shortened from \textit{de être})
+                    \item \textbf{en retard} = late (literally \enquote{in delay})
+                \end{itemize}
+                \vskip 1mm
+
+                Now, a little challenge for you: imagine you are arriving late to meet a friend. Which form would you use if you are a man? And which one if you are a woman?
+            \end{block}
+            }
+        \end{column}
+    \end{columns}
+
+\begin{itemize}
+    \item \textbf{Teacher rating}: Model A (understandable)
+    \item \textbf{Learner rating}: Model B (complete, concise, understandable)
+\end{itemize}
+
+\end{frame}
+
 % option : moyenne des notes par modèle (spider graph) => élèves vs profs | 1 axe par label ; 1 graph par famille de modèles
+
+    % #1: Titre
+    % #2: liste de 6 valeurs Learner (complete, correct, relevant, concise, scaffolding, understandable)
+    % #3: liste de 6 valeurs Teacher
+    \newcommand{\spiderchart}[3]{%
+        \begin{tikzpicture}[scale=0.82, >=stealth]
+            \def\maxval{0.65}
+            \def\R{1.45}
+
+            % Cercles concentriques de grille
+            \foreach \g in {0.2, 0.4, 0.6} {
+                \draw[gray!35, thin] (0,0) circle ({\g/\maxval*\R});
+                \node[gray!65, font=\tiny, anchor=south west]
+                    at ({\g/\maxval*\R*cos(75)}, {\g/\maxval*\R*sin(75)}) {\g};
+            }
+
+            % Axes radiaux et étiquettes
+            \foreach \ang/\lbl in {
+                90/complete,
+                30/correct,
+                330/relevant,
+                270/concise,
+                210/scaffolding,
+                150/understandable
+            } {
+                \draw[gray!45, thin] (0,0) -- (\ang:\R);
+                \node[font=\tiny, anchor=center] at (\ang:{\R+0.34}) {\lbl};
+            }
+
+            % Angles fixes des 6 axes : 90, 30, 330, 270, 210, 150
+            % Polygone Learner
+            \foreach \v [count=\k] in {#2} {
+                \ifnum\k=1
+                    \xdef\polyL{(90:{\v/\maxval*\R})}
+                    \xdef\ptsL{(90:{\v/\maxval*\R})}
+                \else\ifnum\k=2
+                    \xdef\polyL{\polyL -- (30:{\v/\maxval*\R})}
+                    \xdef\ptsL{\ptsL (30:{\v/\maxval*\R})}
+                \else\ifnum\k=3
+                    \xdef\polyL{\polyL -- (330:{\v/\maxval*\R})}
+                    \xdef\ptsL{\ptsL (330:{\v/\maxval*\R})}
+                \else\ifnum\k=4
+                    \xdef\polyL{\polyL -- (270:{\v/\maxval*\R})}
+                    \xdef\ptsL{\ptsL (270:{\v/\maxval*\R})}
+                \else\ifnum\k=5
+                    \xdef\polyL{\polyL -- (210:{\v/\maxval*\R})}
+                    \xdef\ptsL{\ptsL (210:{\v/\maxval*\R})}
+                \else
+                    \xdef\polyL{\polyL -- (150:{\v/\maxval*\R})}
+                    \xdef\ptsL{\ptsL (150:{\v/\maxval*\R})}
+                \fi\fi\fi\fi\fi
+            }
+            \draw[CustomBlue, thick, fill=CustomBlue, fill opacity=0.18]
+                \polyL -- cycle;
+            \foreach \pt in \ptsL {
+                \fill[CustomBlue] \pt circle (1.4pt);
+            }
+
+            % Polygone Teacher
+            \foreach \v [count=\k] in {#3} {
+                \ifnum\k=1
+                    \xdef\polyT{(90:{\v/\maxval*\R})}
+                    \xdef\ptsT{(90:{\v/\maxval*\R})}
+                \else\ifnum\k=2
+                    \xdef\polyT{\polyT -- (30:{\v/\maxval*\R})}
+                    \xdef\ptsT{\ptsT (30:{\v/\maxval*\R})}
+                \else\ifnum\k=3
+                    \xdef\polyT{\polyT -- (330:{\v/\maxval*\R})}
+                    \xdef\ptsT{\ptsT (330:{\v/\maxval*\R})}
+                \else\ifnum\k=4
+                    \xdef\polyT{\polyT -- (270:{\v/\maxval*\R})}
+                    \xdef\ptsT{\ptsT (270:{\v/\maxval*\R})}
+                \else\ifnum\k=5
+                    \xdef\polyT{\polyT -- (210:{\v/\maxval*\R})}
+                    \xdef\ptsT{\ptsT (210:{\v/\maxval*\R})}
+                \else
+                    \xdef\polyT{\polyT -- (150:{\v/\maxval*\R})}
+                    \xdef\ptsT{\ptsT (150:{\v/\maxval*\R})}
+                \fi\fi\fi\fi\fi
+            }
+            \draw[orange!85!black, thick, fill=orange!75!black, fill opacity=0.15] %, dashed
+                \polyT -- cycle;
+            \foreach \pt in \ptsT {
+                \fill[orange!85!black] \pt circle (1.4pt);
+            }
+
+            % Titre de la famille
+            \node[font=\bfseries\small, anchor=south] at (0, {\R+0.56}) {#1};
+        \end{tikzpicture}%
+    }
+
+\begin{frame}{Label Selection Rates by Model Family: Learners \textit{vs.} Teachers}
+    \centering
+    \footnotesize
+
+    % Grille 2x2 des 4 familles (ordre : complete, correct, relevant, concise, scaffolding, understandable)
+    \begin{tabular}{@{}c@{\hspace{1.2cm}}c@{}}
+        \spiderchart{DeepSeek ($n_L{=}9,\, n_T{=}16$)}
+            {0.333, 0.222, 0.222, 0.333, 0.222, 0.556}
+            {0.000, 0.125, 0.062, 0.125, 0.062, 0.250}
+        &
+        \spiderchart{Google ($n_L{=}11,\, n_T{=}23$)}
+            {0.455, 0.364, 0.273, 0.273, 0.182, 0.545}
+            {0.043, 0.174, 0.217, 0.087, 0.217, 0.217}
+        \\[1.5mm]
+        \spiderchart{Mistral ($n_L{=}18,\, n_T{=}31$)}
+            {0.167, 0.111, 0.222, 0.167, 0.278, 0.389}
+            {0.097, 0.000, 0.097, 0.065, 0.097, 0.355}
+        &
+        \spiderchart{OpenAI ($n_L{=}11,\, n_T{=}18$)}
+            {0.455, 0.182, 0.455, 0.455, 0.545, 0.545}
+            {0.000, 0.111, 0.111, 0.111, 0.000, 0.167}
+    \end{tabular}
+
+    \vspace{-1mm}
+    {\scriptsize
+    \textcolor{CustomBlue}{\rule[0.5ex]{10pt}{1.5pt}}\,\textbf{Learners}
+    \quad\quad
+    \textcolor{orange!85!black}{\rule[0.5ex]{10pt}{1.5pt}}\,\textbf{Teachers}
+    \quad\quad
+    \textcolor{gray!75}{(Scale: $0.0$ to $0.65$; $1$ = label selected, $0$ = not selected)}
+    }
+\end{frame}
 
 \subsection{No Substantial Agreement}
 
